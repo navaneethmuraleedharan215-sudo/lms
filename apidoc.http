@@ -50,3 +50,63 @@ Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
     "specification":"data science",
     "experience":2
 }
+
+==========courses=================
+
+#add course
+###
+POST http://127.0.0.1:8000/courses/all/
+Content-Type: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+{
+    "title":"data science",
+    "description":"explore about datas",
+    "duration":"8",
+    "language":"html",
+    "trainer":"sree",
+    "price":"85000"
+}
+
+#retrieve
+###
+GET http://127.0.0.1:8000/courses/details/1/
+Accept: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+#update
+###
+PUT http://127.0.0.1:8000/courses/details/2/
+Content-Type: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+{
+    "title":"python full stack",
+    "description":"explore about css,python rest framework,html,react",
+    "duration":"6",
+    "language":"css",
+    "trainer":"sajay",
+    "price":"50000"
+}
+
+#deleting a course
+###
+DELETE http://127.0.0.1:8000/courses/details/5/
+Accept: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+=============modules===========
+
+#creating modules
+###
+POST http://127.0.0.1:8000/units/course/1/modules/
+Content-Type: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+{
+    "title":"data analysis",
+    "description":"explore about datas",
+    "duration":"6",
+    "exam_date":"2026-11-24"
+}
+

@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'rest_framework.authtoken',
     'accounts',
+    'courses',
+    'units',
 ]
 
 MIDDLEWARE = [
@@ -83,6 +85,17 @@ DATABASES = {
     }
 }
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'learnhub_db',        # The name of your database
+#         'USER': 'root',                # Your MySQL username
+#         'PASSWORD': 'password@123',    # Your MySQL password
+#         'HOST': 'localhost',            # Use '127.0.0.1' or the server's IP address
+#         'PORT': '3306',                 # Default MySQL port
+        
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

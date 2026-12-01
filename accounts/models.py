@@ -20,7 +20,7 @@ class User(AbstractUser):
     
 class TrainerProfile(models.Model):
 
-    trainer = models.OneToOneField(User,on_delete=models.CASCADE,related_name="trainer_profile")
+    trainer = models.OneToOneField(User,on_delete=models.CASCADE,related_name="trainer")
 
     profile_picture = models.ImageField(upload_to="cover_pics",null=True,blank=True)
 
@@ -37,7 +37,7 @@ class TrainerProfile(models.Model):
 
 class StudentProfile(models.Model):
 
-    student = models.OneToOneField(User,on_delete=models.CASCADE,related_name="student_profile")
+    student = models.OneToOneField(User,on_delete=models.CASCADE,related_name="student")
 
     profile_picture = models.ImageField(upload_to="cover_pics",null=True,blank=True)
 
@@ -50,7 +50,7 @@ class StudentProfile(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 
-def create_trainer_profile(sender,instance,create,*args,**kwargs):
+def create_trainer_profile(sender,instance,created,*args,**kwargs):
 
     if created and instance.role =="trainer":
 
@@ -59,7 +59,7 @@ def create_trainer_profile(sender,instance,create,*args,**kwargs):
 post_save.connect(create_trainer_profile,sender=User)
 
 
-def create_student_profile(sender,instance,create,*args,**kwargs):
+def create_student_profile(sender,instance,created,*args,**kwargs):
 
     if created and instance.role == "student":
 
