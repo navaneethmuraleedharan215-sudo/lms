@@ -33,6 +33,25 @@ Content-Type: application/json
     "password":"nvt@123"
 }
 
+#api call for jwt token creation of student=============================================================
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/
+Content-Type: application/json
+
+{
+    "username":"nithya",
+    "password":"nithu@123"
+}
+
+#refresh jwt token
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjY2MDczNCwiaWF0IjoxNzk2NTc0MzM0LCJqdGkiOiJjNGQzZTI5NTM5NTQ0MDVkODA4ZDBhMmY1NWVhNDZhOCIsInVzZXJfaWQiOiIyIn0.gLcA6O3laLaTntum4YwFKGQLrbtXM5PqCiNyFEV_YUw"
+}
+
 #trainer details
 ###
 GET http://127.0.0.1:8000/accounts/profile/me/
@@ -60,12 +79,12 @@ Content-Type: application/json
 Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
 
 {
-    "title":"data science",
+    "title":"mern stack",
     "description":"explore about datas",
-    "duration":"8",
+    "duration":"5",
     "language":"html",
     "trainer":"sree",
-    "price":"85000"
+    "price":"45000"
 }
 
 #retrieve
@@ -99,14 +118,112 @@ Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
 
 #creating modules
 ###
-POST http://127.0.0.1:8000/units/course/1/modules/
+POST http://127.0.0.1:8000/units/course/2/modules/
 Content-Type: application/json
 Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
 
 {
-    "title":"data analysis",
-    "description":"explore about datas",
+    "title":"python full stack",
+    "description":"explore about css,python rest framework,html,react",
     "duration":"6",
     "exam_date":"2026-11-24"
 }
 
+#retrive modules
+###
+GET http://127.0.0.1:8000/units/modules/1/
+Accept: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+#updating modules
+###
+PUT http://127.0.0.1:8000/units/modules/1/
+Accept: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+{
+  "id": 1,
+  "course": "data analysis",
+  "module_number": 2,
+  "title": "mysql",
+  "description": "explore about datas",
+  "duration": "6",
+  "exam_date": "2026-11-25",
+  "created_at": "2026-11-25T04:01:11.061231Z",
+  "updated_at": "2026-11-25T04:01:11.061231Z"
+}
+
+===============lessons=============
+
+#creating lessons
+###
+POST http://127.0.0.1:8000/chapters/1/lessons/
+Content-Type: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+{
+    "title":"OOPs",
+    "description":"object oreinted programming",
+    "duration":"2 weeks",
+    "video_url":"https://youtube.com/playlist?list=PL9gnSGHSqcno1G3XjUbwzXHL8_EttOuKk&si=XX93Omt5eGB0yX2q"
+}
+
+#retriving lessons
+###
+GET http://127.0.0.1:8000/chapters/lessons/5/
+Accept: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+#updating lessons
+###
+PUT http://127.0.0.1:8000/chapters/lessons/1/
+Content-Type: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+{
+  "id": 3,
+  "module": "data analysis",
+  "lesson_number": 3,
+  "title": "OOPs",
+  "description": "object oreinted programming",
+  "duration": "4 weeks",
+  "video_url": "https://youtube.com/playlist?list=PL9gnSGHSqcno1G3XjUbwzXHL8_EttOuKk&si=XX93Omt5eGB0yX2q",
+  "created_at": "2026-12-05T17:11:09.612133Z",
+  "updated_at": "2026-12-05T17:11:09.612161Z"
+}
+
+#deleting a lesson
+###
+DELETE http://127.0.0.1:8000/chapters/lessons/4/
+Accept: application/json
+Authorization: Token 58f8eb932124192d119fc4cea33638fada347fb8
+
+=========enrollment================
+#list enrollment
+###
+GET http://127.0.0.1:8000/admissions/enrollment/all/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTc1MDk4LCJpYXQiOjE3OTY1NzQ3OTgsImp0aSI6ImYyYWNjNWM2OWM2NTQwODBhY2VjZmRjNmY3OGY2YWIyIiwidXNlcl9pZCI6IjIifQ.7YXZM-pOYa1L8Tpi79N3z_ksHlFCcnw_8z6LXSki7fs
+
+#create enroll
+###
+POST http://127.0.0.1:8000/admissions/1/enrollment/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTc2NDk0LCJpYXQiOjE3OTY1NzYxOTQsImp0aSI6Ijk0ZjQ3MjZmM2E5MzRjNmRiODgwMTQ2NjBmZmM0NzlkIiwidXNlcl9pZCI6IjIifQ.TZcoiZHXt_JA2faqTMeXudj6qMyQjQk3hKzhK7PAB7c
+
+{
+    "enrollment_date":"2026-08-04",
+    "enrollment_status":"pending",
+    "payment_status":"paid"
+}
+
+#retrieving enroll
+###
+POST http://127.0.0.1:8000/admissions/1/enrollment/
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTc2NDk0LCJpYXQiOjE3OTY1NzYxOTQsImp0aSI6Ijk0ZjQ3MjZmM2E5MzRjNmRiODgwMTQ2NjBmZmM0NzlkIiwidXNlcl9pZCI6IjIifQ.TZcoiZHXt_JA2faqTMeXudj6qMyQjQk3hKzhK7PAB7c
+
+{
+    "enrollment_date":"2026-08-04",
+}

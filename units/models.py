@@ -6,7 +6,7 @@ from accounts.models import User
 
 class Modules(models.Model):
 
-    module_number=models.PositiveIntegerField(default=0)
+    module_number = models.PositiveIntegerField(default=0)
 
     course = models.ForeignKey(Course,on_delete=models.CASCADE,related_name="course")
 

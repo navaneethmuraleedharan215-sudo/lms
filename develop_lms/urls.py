@@ -22,4 +22,6 @@ urlpatterns = [
     path('accounts/',include("accounts.urls")),
     path('courses/',include("courses.urls")),
     path('units/',include("units.urls")),
+    path('chapters/',include("chapters.urls")),
+    path('admissions/',include("admissions.urls")),
 ]
